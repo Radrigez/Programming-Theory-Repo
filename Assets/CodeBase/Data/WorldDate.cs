@@ -10,7 +10,7 @@ namespace CodeBase.Data
 
         public WorldDate(string initialLavel)
         {
-            PositionOnLevel = new PositionOnLevel(initialLavel);
+            PositionOnLevel = new PositionOnLevel(initialLevel: initialLavel);
         }
     }
 }

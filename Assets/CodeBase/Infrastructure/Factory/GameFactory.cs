@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using CodeBase.Infrastructure.AssetManagement;
@@ -13,6 +14,8 @@ namespace CodeBase.Infrastructure.Factory
 
         public List<ISavedProgressReader> ProgressReaders { get; } = new List<ISavedProgressReader>();
         public List<ISavedProgress> ProgressWriters { get; } = new List<ISavedProgress>();
+        public GameObject HeroGameObject { get; set; }
+        public event Action HeroCreated;
 
 
         public GameFactory(IAssetsProvider assets)
@@ -20,11 +23,15 @@ namespace CodeBase.Infrastructure.Factory
             _assets = assets;
         }
 
-        public GameObject CreateHero(GameObject at) =>
-            InstantiateRegistered(AssetPath.HeroPath, at.transform.position);
+        public GameObject CreateHero(GameObject at)
+        {
+            HeroGameObject = InstantiateRegistered(prefabPath: AssetPath.HeroPath, at: at.transform.position);
+            HeroCreated?.Invoke();
+            return HeroGameObject;
+        }
 
         public void CreateHud() =>
-            InstantiateRegistered(AssetPath.HudPath);
+            InstantiateRegistered(prefabPath: AssetPath.HudPath);
 
         public void Cleanup()
         {
@@ -34,15 +41,15 @@ namespace CodeBase.Infrastructure.Factory
 
         private GameObject InstantiateRegistered(string prefabPath, Vector3 at)
         {
-            GameObject gameObject = _assets.Instantiate(prefabPath, at);
-            RegisterProgressWatchers(gameObject);
+            GameObject gameObject = _assets.Instantiate(path: prefabPath, at: at);
+            RegisterProgressWatchers(gameObject: gameObject);
             return gameObject;
         }
 
         private GameObject InstantiateRegistered(string prefabPath)
         {
-            GameObject gameObject = _assets.Instantiate(prefabPath);
-            RegisterProgressWatchers(gameObject);
+            GameObject gameObject = _assets.Instantiate(path: prefabPath);
+            RegisterProgressWatchers(gameObject: gameObject);
             return gameObject;
         }
 
@@ -50,15 +57,15 @@ namespace CodeBase.Infrastructure.Factory
         {
             if (progressReaders is ISavedProgress progressWriter)
             {
-                ProgressWriters.Add(progressWriter);
-                ProgressReaders.Add(progressReaders);
+                ProgressWriters.Add(item: progressWriter);
+                ProgressReaders.Add(item: progressReaders);
             }
         }
 
         private void RegisterProgressWatchers(GameObject gameObject)
         {
             foreach (ISavedProgressReader progressReader in gameObject.GetComponentsInChildren<ISavedProgressReader>())
-                Register(progressReader);
+                Register(progressReaders: progressReader);
         }
     }
 }

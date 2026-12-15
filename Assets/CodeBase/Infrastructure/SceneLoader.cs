@@ -13,7 +13,7 @@ namespace CodeBase.Infrastructure
             _coroutineRunner = coroutineRunner;
 
         public void Load(string sceneName, Action callback) => 
-            _coroutineRunner.StartCoroutine(LoadScene(sceneName, callback));
+            _coroutineRunner.StartCoroutine(enumerator: LoadScene(sceneName: sceneName, callback: callback));
 
         private IEnumerator LoadScene(string sceneName, Action callback = null)
         {
@@ -23,7 +23,7 @@ namespace CodeBase.Infrastructure
                 yield break;
             }
             
-            AsyncOperation waitNextScene = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
+            AsyncOperation waitNextScene = SceneManager.LoadSceneAsync(sceneName: sceneName, mode: LoadSceneMode.Single);
             
             while (!waitNextScene.isDone)
                 yield return null;

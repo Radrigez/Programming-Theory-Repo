@@ -29,7 +29,7 @@ namespace CodeBase.Infrastructure.States
         }
         public void Enter()
         {
-            _sceneLoader.Load(Initial, EnterLoadLevel);
+            _sceneLoader.Load(sceneName: Initial, callback: EnterLoadLevel);
         }
 
         public void Exit()
@@ -43,11 +43,11 @@ namespace CodeBase.Infrastructure.States
 
         private void RegisterServices()
         {
-            _services.RegisterSingle<IInputService>(InputService());
-            _services.RegisterSingle<IAssetsProvider>(new AssetProviderProvider());
-            _services.RegisterSingle<IPersistentProgressService>(new PersistentProgressService());
-            _services.RegisterSingle<IGameFactory>(new GameFactory(_services.Single<IAssetsProvider>()));
-            _services.RegisterSingle<ISaveLoadService>(new SaveLoadService(_services.Single<IPersistentProgressService>(), _services.Single<IGameFactory>()));
+            _services.RegisterSingle<IInputService>(implementation: InputService());
+            _services.RegisterSingle<IAssetsProvider>(implementation: new AssetProviderProvider());
+            _services.RegisterSingle<IPersistentProgressService>(implementation: new PersistentProgressService());
+            _services.RegisterSingle<IGameFactory>(implementation: new GameFactory(assets: _services.Single<IAssetsProvider>()));
+            _services.RegisterSingle<ISaveLoadService>(implementation: new SaveLoadService(persistentProgressService: _services.Single<IPersistentProgressService>(), gameFactory: _services.Single<IGameFactory>()));
         }
 
         private static IInputService InputService()

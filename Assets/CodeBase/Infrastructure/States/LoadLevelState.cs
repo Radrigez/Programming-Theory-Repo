@@ -26,7 +26,7 @@ namespace CodeBase.Infrastructure.States
         public void Enter(string sceneName)
         {
             _curtain.Show();
-            _scenLoader.Load(sceneName, OnLoaded);
+            _scenLoader.Load(sceneName: sceneName, callback: OnLoaded);
             _gameFactory.Cleanup();
         }
 
@@ -44,20 +44,20 @@ namespace CodeBase.Infrastructure.States
         {
             foreach (ISavedProgressReader progressReader in _gameFactory.ProgressReaders)
             {
-                progressReader.LoadProgress(_progressService.Progress);
+                progressReader.LoadProgress(playerProgress: _progressService.Progress);
             }
         }
 
         private void InitWorld()
         {
-            GameObject hero = _gameFactory.CreateHero(GameObject.FindWithTag(InitialpointTag));
+            GameObject hero = _gameFactory.CreateHero(at: GameObject.FindWithTag(tag: InitialpointTag));
             _gameFactory.CreateHud();
-            FollowingHero(hero);
+            FollowingHero(hero: hero);
         }
 
         private void FollowingHero(GameObject hero)
         {
-            Camera.main.GetComponent<CameraFollow>().Follow(hero);
+            Camera.main.GetComponent<CameraFollow>().Follow(follow: hero);
         }
     }
 }

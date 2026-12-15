@@ -10,7 +10,7 @@ namespace CodeBase.Infrastructure
         {
             var bootStrapper = FindObjectOfType<GameBootStrapper>();
             if (bootStrapper == null)
-                Instantiate(gameBootstrapPrefab);
+                Instantiate(original: gameBootstrapPrefab);
         }
     }
 }

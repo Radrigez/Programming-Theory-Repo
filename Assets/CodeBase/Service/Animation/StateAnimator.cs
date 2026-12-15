@@ -7,6 +7,7 @@ namespace CodeBase.Service.Animation
         Run,
         Attack,
         Protect,
-        Died
+        Died,
+        Unknown
     }
 }

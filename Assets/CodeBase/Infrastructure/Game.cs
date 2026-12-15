@@ -9,7 +9,7 @@ namespace CodeBase.Infrastructure
         public GameStateMachine StateMachine;
         public Game(ICourotineRuner courotineRuner, CortainLoading cortain)
         {
-            StateMachine = new GameStateMachine(new SceneLoader(courotineRuner), cortain, AllServices.Container);
+            StateMachine = new GameStateMachine(sceneLoader: new SceneLoader(coroutineRunner: courotineRuner), curtain: cortain, services: AllServices.Container);
         }
 
        

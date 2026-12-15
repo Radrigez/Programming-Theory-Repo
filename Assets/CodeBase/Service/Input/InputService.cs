@@ -11,9 +11,9 @@ namespace CodeBase.Service.Input
         public abstract Vector2 Axis { get; }
 
         public bool IsAttackButtonUp() =>
-            SimpleInput.GetButtonUp(Button);
+            SimpleInput.GetButtonUp(button: Button);
 
         protected static Vector2 SimpleInputAxis() =>
-            new Vector2(SimpleInput.GetAxis(Horizontal), SimpleInput.GetAxis(Vertical));
+            new Vector2(x: SimpleInput.GetAxis(axis: Horizontal), y: SimpleInput.GetAxis(axis: Vertical));
     }
 }

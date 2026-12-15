@@ -19,10 +19,10 @@ namespace CodeBase.Infrastructure.States
         {
             _states = new Dictionary<Type, IExitebleState>()
             {
-                [typeof(BootStrapState)] = new BootStrapState(this, sceneLoader, curtain, services),
-                [typeof(LoadLevelState)] = new LoadLevelState(this, sceneLoader, curtain, services.Single<IGameFactory>(), services.Single<IPersistentProgressService>()),
-                [typeof(LoadProgressState)] = new LoadProgressState(this, services.Single<IPersistentProgressService>(), services.Single<ISaveLoadService>()),
-                [typeof(GameLoopState)] = new GameLoopState(this),
+                [key: typeof(BootStrapState)] = new BootStrapState(gameStateMachine: this, sceneLoader: sceneLoader, cortain: curtain, services: services),
+                [key: typeof(LoadLevelState)] = new LoadLevelState(stateMachine: this, sceneLoader: sceneLoader, curtain: curtain, gameFactory: services.Single<IGameFactory>(), progressService: services.Single<IPersistentProgressService>()),
+                [key: typeof(LoadProgressState)] = new LoadProgressState(gameStateMachine: this, progressService: services.Single<IPersistentProgressService>(), saveLoadServise: services.Single<ISaveLoadService>()),
+                [key: typeof(GameLoopState)] = new GameLoopState(stateMachine: this),
             };
         }
 
@@ -35,7 +35,7 @@ namespace CodeBase.Infrastructure.States
         public void Enter<TState, TPayLoad>(TPayLoad payLoad) where TState : class, IPayLoadState<TPayLoad>
         {
             TState state = ChangeState<TState>();
-            state.Enter(payLoad);
+            state.Enter(payload: payLoad);
         }
 
         private TState ChangeState<TState>() where TState : class, IExitebleState
@@ -47,6 +47,6 @@ namespace CodeBase.Infrastructure.States
         }
 
         private TState GetState<TState>() where TState : class, IExitebleState =>
-            _states[typeof(TState)] as TState;
+            _states[key: typeof(TState)] as TState;
     }
 }

@@ -13,10 +13,10 @@ namespace CodeBase.Infrastructure
 
         private void Awake()
         {
-            _game = new Game(this, Instantiate(curtainPrefab));
+            _game = new Game(courotineRuner: this, cortain: Instantiate(original: curtainPrefab));
             _game.StateMachine.Enter<BootStrapState>();
 
-            DontDestroyOnLoad(this);
+            DontDestroyOnLoad(target: this);
         }
     }
 }

@@ -14,9 +14,9 @@ namespace CodeBase.CameraLogic
         {
             if(_following == null)
                 return;
-            Vector3 targetPosition = new Vector3(_following.position.x, _following.position.y, distanse);
+            Vector3 targetPosition = new Vector3(x: _following.position.x, y: _following.position.y, z: distanse);
             targetPosition.z = transform.position.z;
-            transform.position = Vector3.Lerp(transform.position, targetPosition, Time.deltaTime * 10f);
+            transform.position = Vector3.Lerp(a: transform.position, b: targetPosition, t: Time.deltaTime * 10f);
 
         }
 

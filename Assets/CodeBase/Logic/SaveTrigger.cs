@@ -19,8 +19,8 @@ namespace CodeBase.Logic
         private void OnTriggerEnter2D(Collider2D other)
         {
             _saveLoadService.SaveProgress();
-            Debug.Log("Save progress");
-            gameObject.SetActive(false);
+            Debug.Log(message: "Save progress");
+            gameObject.SetActive(value: false);
         }
 
         private void OnDrawGizmos()
@@ -28,7 +28,7 @@ namespace CodeBase.Logic
             if(!collider)
                 return;
             Gizmos.color = Color.green;
-            Gizmos.DrawWireCube(transform.position, Vector3.one);
+            Gizmos.DrawWireCube(center: transform.position, size: Vector3.one);
         }
     }
 }

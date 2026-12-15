@@ -9,7 +9,7 @@ namespace CodeBase.Data
 
         public PlayerProgress(string initialLevel)
         {
-            WorldDate = new WorldDate(initialLevel);
+            WorldDate = new WorldDate(initialLavel: initialLevel);
         }
     }
 }

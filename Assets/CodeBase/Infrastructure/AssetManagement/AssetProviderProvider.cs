@@ -6,14 +6,14 @@ namespace CodeBase.Infrastructure.AssetManagement
     {
         public GameObject Instantiate(string path, Vector3 at)
         {
-            var prefab = Resources.Load<GameObject>(path);
-            return Object.Instantiate(prefab, at, Quaternion.identity);
+            var prefab = Resources.Load<GameObject>(path: path);
+            return Object.Instantiate(original: prefab, position: at, rotation: Quaternion.identity);
         }
 
         public GameObject Instantiate(string path)
         {
-            var prefab = Resources.Load<GameObject>(path);
-            return Object.Instantiate(prefab);
+            var prefab = Resources.Load<GameObject>(path: path);
+            return Object.Instantiate(original: prefab);
         }
     }
 }

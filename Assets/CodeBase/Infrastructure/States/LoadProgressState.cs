@@ -21,7 +21,7 @@ namespace CodeBase.Infrastructure.States
         public void Enter()
         {
             LoadProgressOrInitNew();
-            _gameStateMachine.Enter<LoadLevelState, string>(_progressService.Progress.WorldDate.PositionOnLevel.Level);
+            _gameStateMachine.Enter<LoadLevelState, string>(payLoad: _progressService.Progress.WorldDate.PositionOnLevel.Level);
         }
 
         public void Exit()

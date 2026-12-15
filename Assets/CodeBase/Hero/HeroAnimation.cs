@@ -14,12 +14,12 @@ namespace CodeBase.Hero
         [SerializeField] private Animator animator;
         
         
-        private static readonly int MoveHash = Animator.StringToHash("Walking");
-        private static readonly int WalkingRunHash = Animator.StringToHash("Run");
-        private static readonly int ProtectHash = Animator.StringToHash("Protect");
-        private static readonly int AttackHash = Animator.StringToHash("Attack");
-        private static readonly int IdleHash = Animator.StringToHash("IdleSamurai");
-        private static readonly int DieHash = Animator.StringToHash("Die");
+        private static readonly int MoveHash = Animator.StringToHash(name: "Walking");
+        private static readonly int WalkingRunHash = Animator.StringToHash(name: "Run");
+        private static readonly int ProtectHash = Animator.StringToHash(name: "Protect");
+        private static readonly int AttackHash = Animator.StringToHash(name: "Attack");
+        private static readonly int IdleHash = Animator.StringToHash(name: "IdleSamurai");
+        private static readonly int DieHash = Animator.StringToHash(name: "Die");
 
         public event Action<StateAnimator> StateEntered;
         public event Action<StateAnimator> ExiteEntered;
@@ -29,29 +29,29 @@ namespace CodeBase.Hero
 
         public void Move(float speed)
         {
-            animator.SetFloat(MoveHash, speed, 0.5f, Time.deltaTime);
+            animator.SetFloat(id: MoveHash, value: speed, dampTime: 0.5f, deltaTime: Time.deltaTime);
         }
 
         public void EnterState(int stateHash)
         {
-            State = ForState(stateHash);
-            StateEntered?.Invoke(State);
+            State = ForState(stateHash: stateHash);
+            StateEntered?.Invoke(obj: State);
         }
 
         public void ExitState(int stateHash)
         {
-            ExiteEntered?.Invoke(ForState(stateHash));
+            ExiteEntered?.Invoke(obj: ForState(stateHash: stateHash));
         }
 
-        public void PlayIdle() => animator.Play(IdleHash, -1);
+        public void PlayIdle() => animator.Play(stateNameHash: IdleHash, layer: -1);
 
-        public void PlayWalk() => animator.SetTrigger(MoveHash);
+        public void PlayWalk() => animator.SetTrigger(id: MoveHash);
 
-        public void PlayAttack() => animator.SetTrigger(AttackHash);
+        public void PlayAttack() => animator.SetTrigger(id: AttackHash);
 
-        public void PlayProtect() => animator.SetTrigger(ProtectHash);
+        public void PlayProtect() => animator.SetTrigger(id: ProtectHash);
 
-        public void PlayDie() => animator.SetTrigger(DieHash);
+        public void PlayDie() => animator.SetTrigger(id: DieHash);
 
         private StateAnimator ForState(int stateHash)
         {

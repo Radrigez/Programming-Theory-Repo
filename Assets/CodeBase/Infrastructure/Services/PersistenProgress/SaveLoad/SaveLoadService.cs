@@ -19,13 +19,13 @@ namespace CodeBase.Infrastructure.Services.PersistenProgress.SaveLoad
         public void SaveProgress()
         {
             foreach (ISavedProgress progressWriter in _gameFactory.ProgressWriters)
-                progressWriter.UpdateProgress(_progressService.Progress);
+                progressWriter.UpdateProgress(playerProgress: _progressService.Progress);
             
-            PlayerPrefs.SetString(ProgressKey, _progressService.Progress.ToJson());
+            PlayerPrefs.SetString(key: ProgressKey, value: _progressService.Progress.ToJson());
         }
 
         public PlayerProgress LoadProgress() => 
-            PlayerPrefs.GetString(ProgressKey)?
+            PlayerPrefs.GetString(key: ProgressKey)?
                 .ToDeserialized<PlayerProgress>();
     }
 }

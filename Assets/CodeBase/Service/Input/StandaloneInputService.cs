@@ -20,6 +20,6 @@ namespace CodeBase.Service.Input
         }
 
         private static Vector2 UnityAxis() =>
-            new Vector2(UnityEngine.Input.GetAxis("Horizontal"), UnityEngine.Input.GetAxis("Vertical"));
+            new Vector2(x: UnityEngine.Input.GetAxis(axisName: "Horizontal"), y: UnityEngine.Input.GetAxis(axisName: "Vertical"));
     }
 }

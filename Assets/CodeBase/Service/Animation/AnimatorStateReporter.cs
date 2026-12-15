@@ -8,16 +8,16 @@ namespace CodeBase.Service.Animation
 
         public override void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
         {
-            base.OnStateEnter(animator, stateInfo, layerIndex);
-            FindReadr(animator);
-            _stateReader?.EnterState(stateInfo.shortNameHash);
+            base.OnStateEnter(animator: animator, stateInfo: stateInfo, layerIndex: layerIndex);
+            FindReadr(animator: animator);
+            _stateReader?.EnterState(stateHash: stateInfo.shortNameHash);
         }
 
         public override void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
         {
-            base.OnStateExit(animator, stateInfo, layerIndex);
-            FindReadr(animator);
-            _stateReader?.ExitState(stateInfo.shortNameHash);
+            base.OnStateExit(animator: animator, stateInfo: stateInfo, layerIndex: layerIndex);
+            FindReadr(animator: animator);
+            _stateReader?.ExitState(stateHash: stateInfo.shortNameHash);
         }
 
         private void FindReadr(Animator animator)

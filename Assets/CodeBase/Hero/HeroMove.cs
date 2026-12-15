@@ -37,16 +37,16 @@ namespace CodeBase.Hero
             movementVector = Vector2.zero;
             if (_inputService.Axis.sqrMagnitude > Constants.Epsilon)
             {
-                movementVector = _camera.transform.TransformDirection(_inputService.Axis);
+                movementVector = _camera.transform.TransformDirection(direction: _inputService.Axis);
                 movementVector.Normalize();
 
-                SpriteFlipX(movementVector);
+                SpriteFlipX(movementVector: movementVector);
             }
-            heroAnimation.Move(movementVector.magnitude);
+            heroAnimation.Move(speed: movementVector.magnitude);
         }
         private void FixedUpdate()
         {
-            rig.MovePosition(rig.position + movementVector * movementSpeed * Time.fixedDeltaTime);
+            rig.MovePosition(position: rig.position + movementVector * movementSpeed * Time.fixedDeltaTime);
         }
 
         private void SpriteFlipX(Vector2 movementVector)
@@ -62,7 +62,7 @@ namespace CodeBase.Hero
         }
 
         public void UpdateProgress(PlayerProgress progress) => 
-            progress.WorldDate.PositionOnLevel = new PositionOnLevel(CurrentLevel(),transform.position.AsVectorData());
+            progress.WorldDate.PositionOnLevel = new PositionOnLevel(level: CurrentLevel(),position: transform.position.AsVectorData());
 
         public void LoadProgress(PlayerProgress progress)
         {
@@ -72,7 +72,7 @@ namespace CodeBase.Hero
             if (CurrentLevel() == progress.WorldDate.PositionOnLevel.Level)
             {
                 Vector3Data SevePosition = progress.WorldDate.PositionOnLevel.Position;
-                Warp(SevePosition);
+                Warp(SevePosition: SevePosition);
             }
            
         }
@@ -80,7 +80,7 @@ namespace CodeBase.Hero
         private void Warp(Vector3Data SevePosition)
         {
             rig.position = SevePosition.AsUnityVector();
-            transform.position = SevePosition.AsUnityVector().AddY(transform.position.y);
+            transform.position = SevePosition.AsUnityVector().AddY(y: transform.position.y);
         }
 
         private static string CurrentLevel()
